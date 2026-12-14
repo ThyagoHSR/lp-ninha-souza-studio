@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import Icone from '../components/Icone.astro';
+import Selo from '../components/Selo.astro';
+import { site, linkWhatsApp } from '../data/site';
+
+const atalhos = [
+  { href: '/#servicos', rotulo: 'Serviços' },
+  { href: '/#trabalhos', rotulo: 'Trabalhos' },
+  { href: '/#antes-e-depois', rotulo: 'Antes e depois' },
+  { href: '/#duvidas', rotulo: 'Dúvidas' },
+  { href: '/#contato', rotulo: 'Endereço e contato' },
+];
+---
+
+<Layout
+  title={`Página não encontrada | ${site.nome}`}
+  description={`Esta página não existe no site do ${site.nome}. Volte para o início ou agende pelo WhatsApp.`}
+  jsonLd={false}
+  indexar={false}
+>
+  <Cabecalho />
+  <main id="conteudo" class="grao relative isolate overflow-hidden bg-noir text-creme">
+    <!-- brilho de fundo (o mesmo do topo da página inicial) -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute -top-[19rem] -left-[19rem] size-[60rem] bg-[radial-gradient(closest-side,rgb(179_128_135/0.2),transparent)]"></div>
+      <div class="absolute right-[-19rem] bottom-[-23rem] size-[54rem] bg-[radial-gradient(closest-side,rgb(110_68_74/0.3),transparent)]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(rgb(217_170_166/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"></div>
+    </div>
+
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-32 pb-20 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pt-28 lg:pb-16">
+      <div class="relative z-10 max-w-2xl">
+        <h1>
+          <span class="eyebrow text-rose-claro">Erro 404</span>
+          <span class="mt-7 block font-display text-[clamp(2.6rem,6.5vw,5rem)] leading-[1] font-light tracking-[-0.02em] text-balance">
+            Ops, essa página <em class="texto-brilho pr-1 font-normal">não existe</em>.
+          </span>
+        </h1>
+        <p class="mt-7 max-w-xl text-lg leading-relaxed text-nevoa text-pretty">
+          O link pode estar errado ou a página mudou de lugar. Volte para o início ou chame a Ninha no WhatsApp para agendar o seu horário.
+        </p>
+
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href="/" class="btn-rose text-base">
+            Voltar para o início
+            <Icone nome="seta" class="size-4" />
+          </a>
+          <a href={linkWhatsApp()} target="_blank" rel="noopener" aria-describedby="nova-aba" class="btn-contorno-claro" data-evento="whatsapp-404">
+            <Icone nome="whatsapp" class="size-5" />
+            Falar no WhatsApp
+          </a>
+        </div>
+
+        <nav aria-labelledby="titulo-atalhos" class="mt-14 border-t border-rose-claro/15 pt-8">
+          <h2 id="titulo-atalhos" class="eyebrow text-nevoa">Talvez você esteja procurando</h2>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {
+              atalhos.map((a) => (
+                <li>
+                  <a
+                    href={a.href}
+                    class="inline-flex rounded-full border border-rose-claro/20 px-4 py-2 text-sm text-creme/90 transition-colors hover:border-rose-claro/60 hover:bg-rose-claro/10 hover:text-creme"
+                  >
+                    {a.rotulo}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+
+      <!-- composição decorativa: 404 dentro do aro rosé-gold, com o selo do studio -->
+      <div aria-hidden="true" class="relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[26rem] lg:max-w-[30rem]">
+        <div class="absolute inset-[4%] rounded-full border border-rose/40"></div>
+        <div class="absolute inset-[8%] rounded-full border border-rose/20"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <span class="texto-brilho font-display text-[clamp(6.5rem,20vw,11rem)] leading-none font-light tracking-[-0.04em] italic">404</span>
+        </div>
+        <Selo class="absolute right-[2%] bottom-[4%] size-[30%] drop-shadow-2xl" />
+      </div>
+    </div>
+  </main>
+  <Rodape />
+</Layout>
