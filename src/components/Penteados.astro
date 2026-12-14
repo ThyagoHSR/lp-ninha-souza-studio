@@ -1,0 +1,57 @@
+---
+import { Picture } from 'astro:assets';
+import Icone from './Icone.astro';
+import { servicos, fotos } from '../data/conteudo';
+import { linkWhatsApp } from '../data/site';
+
+const penteado = servicos.find((s) => s.id === 'penteados')!;
+const ocasioes = ['Casamentos', 'Formaturas', '15 anos', 'Festas'];
+---
+
+<section id="penteados" class="bg-blush py-20 sm:py-24" aria-labelledby="titulo-penteados">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="revelar relative isolate grid overflow-hidden rounded-[2rem] border border-rose/20 bg-creme md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div aria-hidden="true" class="absolute -top-24 -right-24 -z-10 size-72 rounded-full border border-rose/25"></div>
+      <div aria-hidden="true" class="absolute -top-16 -right-16 -z-10 size-72 rounded-full border border-rose/15"></div>
+
+      <div class="relative aspect-[4/5] md:aspect-auto md:min-h-[30rem]">
+        <Picture
+          formats={['avif', 'webp']}
+          src={fotos.penteadoTranca}
+          alt="Penteado semipreso com trança lateral, cachos modelados e acessório prateado"
+          loading="lazy"
+          widths={[400, 720]}
+          sizes="(min-width: 768px) 40vw, 100vw"
+          class="absolute inset-0 size-full object-cover object-[50%_20%]"
+        />
+      </div>
+
+      <div class="flex flex-col justify-center p-8 sm:p-12">
+        <h2 id="titulo-penteados">
+          <span class="eyebrow text-rose-escuro">Penteados para eventos</span>
+          <span class="mt-4 block font-display text-[clamp(2rem,4.5vw,3rem)] leading-[1.08] font-light text-balance">
+          Tem festa chegando? Garanta seu <em class="text-rose-escuro">penteado</em>.
+          </span>
+        </h2>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-tinta-suave">
+          Semipresos, tranças e ondas com boa fixação, pensados para combinar com o seu vestido e o seu estilo. As datas de fim de semana
+          costumam ser disputadas, então reserve com antecedência.
+        </p>
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Ocasiões">
+          {ocasioes.map((o) => <li class="rounded-full border border-rose/30 px-4 py-1.5 text-sm font-medium text-rose-escuro">{o}</li>)}
+        </ul>
+        <a
+          href={linkWhatsApp(penteado.mensagem)}
+          target="_blank"
+          rel="noopener"
+          aria-describedby="nova-aba"
+          class="btn-escuro mt-9 w-fit"
+          data-evento="whatsapp-penteados"
+        >
+          <Icone nome="calendario" class="size-5 text-rose-claro" />
+          {penteado.cta}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

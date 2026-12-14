@@ -1,0 +1,57 @@
+---
+/**
+ * Selo circular girando devagar, com o monograma "ns♥" no centro.
+ * Eco vetorial do logo da Ninha (nítido em qualquer tela).
+ */
+interface Props {
+  class?: string;
+}
+const { class: classe = '' } = Astro.props;
+const texto = 'NINHA SOUZA · STUDIO · RECIFE · ';
+---
+
+<div class:list={['selo', classe || 'relative']} aria-hidden="true">
+  <svg viewBox="0 0 200 200" class="selo-anel absolute inset-0 size-full">
+    <defs>
+      <path id="selo-circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+      <linearGradient id="selo-rose" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f3d6cf" />
+        <stop offset="0.45" stop-color="#c99399" />
+        <stop offset="1" stop-color="#e8c4bd" />
+      </linearGradient>
+    </defs>
+    <circle cx="100" cy="100" r="97" fill="#120e0f" />
+    <circle cx="100" cy="100" r="95" fill="none" stroke="url(#selo-rose)" stroke-width="0.8" opacity="0.7" />
+    <circle cx="100" cy="100" r="62" fill="none" stroke="url(#selo-rose)" stroke-width="0.6" opacity="0.5" />
+    <text fill="url(#selo-rose)" font-size="14" font-family="var(--font-manrope), sans-serif" font-weight="600">
+      <textPath href="#selo-circulo" textLength="486" lengthAdjust="spacing">{texto}</textPath>
+    </text>
+  </svg>
+  <div class="absolute inset-0 flex items-center justify-center">
+    <span class="font-script text-[clamp(2rem,5vw,3.1rem)] leading-none text-rose-claro">ns</span>
+    <svg viewBox="0 0 24 24" class="-ml-0.5 size-[22%] text-rose-claro" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.1c0 5.1-7 9.4-7 9.4Z"></path>
+    </svg>
+  </div>
+</div>
+
+<style>
+  /* Gira só com o mouse em cima (sem movimento automático contínuo) */
+  .selo-anel {
+    animation: girar 28s linear infinite;
+    animation-play-state: paused;
+  }
+  .selo:hover .selo-anel {
+    animation-play-state: running;
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .selo-anel {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens — Ninha Souza Studio
+ * Paleta tirada do logo (rosé-gold sobre preto). Contrastes conferidos (WCAG AA):
+ *  rose (#b38087) sobre noir: 5.8:1 · rose-claro sobre noir: 9.4:1
+ *  rose-escuro (#8a5a60) sobre creme: 5.3:1 · tinta-suave sobre creme: 7.1:1
+ */
+@theme {
+  --color-noir: #120e0f;
+  --color-noir-2: #1b1517;
+  --color-noir-3: #2a2023;
+  --color-creme: #faf6f2;
+  --color-blush: #f3e8e3;
+  --color-blush-2: #ead9d2;
+  --color-rose: #b38087;
+  --color-rose-claro: #d9aaa6;
+  --color-champanhe: #e8c4bd;
+  --color-rose-escuro: #8a5a60;
+  --color-rose-profundo: #6e444a;
+  --color-tinta: #1c1517;
+  --color-tinta-suave: #5f5052;
+  --color-nevoa: #b9aca8;
+  --color-whatsapp: #1fa855;
+
+  --font-display: var(--font-fraunces), 'Times New Roman', serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: var(--font-script-face), 'Brush Script MT', cursive;
+
+  --ease-seda: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[0.95rem] font-semibold tracking-wide transition-all duration-300;
+  transition-timing-function: var(--ease-seda);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* No celular, a barra fixa do WhatsApp não pode cobrir o elemento focado */
+  @media (max-width: 639px) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+  body {
+    @apply bg-creme text-tinta font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-champanhe);
+    color: var(--color-noir);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rose-escuro);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .bg-noir :focus-visible,
+  .bg-noir-2 :focus-visible {
+    outline-color: var(--color-rose-claro);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Texto com reflexo metálico rosé-gold — o "brilho" de um liso bem feito */
+  .texto-brilho {
+    background: linear-gradient(
+      100deg,
+      #c48f95 0%,
+      #e6bdb7 20%,
+      #fff1ec 36%,
+      #dcaaa9 50%,
+      #c48f95 66%,
+      #f0d2ca 84%,
+      #c48f95 100%
+    );
+    background-size: 220% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* Um reflexo só, curto (WCAG 2.2.2: animação automática com mais de 5 s precisa de pausa) */
+    animation: brilho 3s var(--ease-seda) 0.4s 1 both;
+  }
+  @keyframes brilho {
+    0%,
+    35% {
+      background-position: 100% 0;
+    }
+    75%,
+    100% {
+      background-position: 0% 0;
+    }
+  }
+
+  /* Granulado sutil (3–4%) nas seções escuras: tira a cara "digital" do preto */
+  .grao::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .btn-rose {
+    @apply btn text-noir;
+    background: linear-gradient(110deg, #c99399, #ecc9c1 45%, #c99399 70%, #b38087);
+    background-size: 200% 100%;
+    background-position: 0 0;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.35) inset,
+      0 10px 30px -12px rgb(201 147 153 / 0.6);
+  }
+  .btn-rose:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.35) inset,
+      0 16px 36px -12px rgb(201 147 153 / 0.75);
+  }
+  .btn-contorno-claro {
+    @apply btn border border-rose-claro/40 text-creme hover:border-rose-claro hover:bg-rose-claro/10;
+  }
+  .btn-contorno-escuro {
+    @apply btn border border-tinta/25 text-tinta hover:border-rose-escuro hover:text-rose-escuro;
+  }
+  .btn-escuro {
+    @apply btn bg-noir text-creme hover:bg-rose-profundo;
+    box-shadow: 0 10px 30px -14px rgb(18 14 15 / 0.6);
+  }
+  .btn-escuro:hover {
+    transform: translateY(-2px);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.28em];
+  }
+  .eyebrow::before {
+    content: '';
+    @apply inline-block h-px w-8 bg-current opacity-60;
+  }
+
+  /* Revelação suave ao rolar (só com JS ativo e sem reduced-motion) */
+  .js .revelar {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.9s var(--ease-seda),
+      transform 0.9s var(--ease-seda);
+    transition-delay: var(--atraso, 0ms);
+  }
+  .js .revelar.visivel {
+    opacity: 1;
+    transform: none;
+  }
+  @media print {
+    .js .revelar {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .revelar {
+      opacity: 1;
+      transform: none;
+    }
+    .texto-brilho {
+      animation: none;
+      background-position: 50% 0;
+    }
+  }
+}

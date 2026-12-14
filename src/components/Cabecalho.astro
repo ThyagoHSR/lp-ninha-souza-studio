@@ -1,0 +1,70 @@
+---
+import Icone from './Icone.astro';
+import { linkWhatsApp } from '../data/site';
+
+interface Props {
+  /** Fundo escuro desde o topo (páginas internas com fundo claro). */
+  solido?: boolean;
+}
+const { solido = false } = Astro.props;
+
+const links = [
+  { href: '/#trabalhos', rotulo: 'Trabalhos' },
+  { href: '/#servicos', rotulo: 'Serviços' },
+  { href: '/#sobre', rotulo: 'Sobre' },
+  { href: '/#duvidas', rotulo: 'Dúvidas' },
+  { href: '/#contato', rotulo: 'Contato' },
+];
+---
+
+<header
+  id="topo"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-500 data-[rolou=true]:bg-noir/85 data-[rolou=true]:shadow-[0_1px_0_rgb(217_170_166/0.12)] data-[rolou=true]:backdrop-blur-md"
+  data-rolou={solido ? 'true' : 'false'}
+  data-solido={solido ? 'true' : undefined}
+>
+  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+    <a href="/" class="group flex items-baseline gap-2 text-creme" aria-label="Ninha Souza Studio — início">
+      <span class="inline-block w-[1.6rem] font-script text-[2.6rem] leading-[0.6] text-rose-claro transition-colors group-hover:text-champanhe" aria-hidden="true">ns</span>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-[0.95rem] tracking-[0.12em] whitespace-nowrap uppercase sm:text-[1.05rem] sm:tracking-[0.18em]">Ninha Souza</span>
+        <span class="mt-1 text-[0.6rem] font-semibold tracking-[0.5em] text-nevoa uppercase">Studio</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-8 text-sm text-creme/80">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} class="relative py-2 transition-colors hover:text-creme after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-rose-claro after:transition-transform after:duration-500 hover:after:scale-x-100">
+                {l.rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a
+      href={linkWhatsApp()}
+      target="_blank"
+      aria-describedby="nova-aba"
+      rel="noopener"
+      class="btn-rose !px-5 !py-2.5 text-sm"
+      data-evento="whatsapp-cabecalho"
+    >
+      <Icone nome="whatsapp" class="size-4" />
+      <span>Agendar</span>
+    </a>
+  </div>
+</header>
+
+<script>
+  const topo = document.getElementById('topo');
+  if (topo) {
+    const atualizar = () => topo.setAttribute('data-rolou', String(topo.dataset.solido === 'true' || window.scrollY > 24));
+    atualizar();
+    window.addEventListener('scroll', atualizar, { passive: true });
+  }
+</script>

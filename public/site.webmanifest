@@ -1,0 +1,15 @@
+{
+  "name": "Ninha Souza Studio",
+  "short_name": "Ninha Souza",
+  "description": "Cabeleireira em Dois Unidos, Recife: especialista em lisos e loiros.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#120e0f",
+  "theme_color": "#120e0f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

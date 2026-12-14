@@ -1,0 +1,119 @@
+---
+/**
+ * Dados estruturados (schema.org) em um único @graph:
+ * WebSite (nome do site na busca) + WebPage + HairSalon + Person.
+ *
+ * Regras seguidas (Google Search Central):
+ * - só marcamos o que está visível na página (sem preço, pois a página não mostra preço);
+ * - sem AggregateRating/Review próprios (o Google considera "self-serving");
+ * - horário, geo e endereço completo só entram quando preenchidos em src/data/site.ts.
+ */
+import { site, linkWhatsApp } from '../data/site';
+import { servicos } from '../data/conteudo';
+
+interface Props {
+  titulo: string;
+  imagem: string; // URL absoluta da imagem principal (16:9)
+  logo: string; // URL absoluta do logo (1:1)
+  foto: string; // URL absoluta da foto da Ninha
+}
+
+const { titulo, imagem, logo, foto } = Astro.props;
+const url = new URL('/', Astro.site).href;
+const e = site.endereco;
+const id = (frag: string) => `${url}#${frag}`;
+
+const graph = [
+  {
+    '@type': 'WebSite',
+    '@id': id('website'),
+    url,
+    name: site.nome,
+    alternateName: site.nomeCurto,
+    inLanguage: 'pt-BR',
+    publisher: { '@id': id('salao') },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': id('webpage'),
+    url,
+    name: titulo,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': id('website') },
+    about: { '@id': id('salao') },
+    primaryImageOfPage: { '@id': id('imagem-principal') },
+  },
+  {
+    '@type': 'HairSalon',
+    '@id': id('salao'),
+    name: site.nome,
+    alternateName: `${site.profissional} Cabeleireira`,
+    description:
+      'Studio de cabelo em Dois Unidos, Zona Norte do Recife, especialista em lisos e loiros: progressiva, Escova Bandida, luzes, coloração, botox capilar, cronograma capilar e penteados.',
+    url,
+    logo: { '@type': 'ImageObject', url: logo, width: 470, height: 470 },
+    image: [{ '@type': 'ImageObject', '@id': id('imagem-principal'), url: imagem, width: 1200, height: 630 }, logo],
+    telephone: site.telefoneE164,
+    address: {
+      '@type': 'PostalAddress',
+      ...(e.rua ? { streetAddress: `${e.rua} - ${e.bairro}` } : {}),
+      addressLocality: e.cidade,
+      addressRegion: e.uf,
+      ...(e.cep ? { postalCode: e.cep } : {}),
+      addressCountry: e.pais,
+    },
+    ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
+    ...(site.googleMapsUrl ? { hasMap: site.googleMapsUrl } : {}),
+    ...(site.horarios.length
+      ? {
+          openingHoursSpecification: site.horarios.map((h) => ({
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: h.dias,
+            opens: h.abre,
+            closes: h.fecha,
+          })),
+        }
+      : {}),
+    currenciesAccepted: 'BRL',
+    areaServed: site.bairrosAtendidos.map((b) =>
+      b === 'Olinda' ? { '@type': 'City', name: 'Olinda - PE' } : { '@type': 'Place', name: `${b}, Recife - PE` },
+    ),
+    sameAs: [site.instagram, ...(site.googleMapsUrl ? [site.googleMapsUrl] : [])],
+    founder: { '@id': id('ninha') },
+    employee: { '@id': id('ninha') },
+    knowsAbout: ['Progressiva', 'Escova Bandida', 'Botox capilar', 'Cronograma capilar', 'Luzes', 'Mechas', 'Loiros', 'Coloração', 'Penteados'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Serviços de cabelo',
+      itemListElement: servicos.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.nome, description: s.descricao },
+      })),
+    },
+    potentialAction: {
+      '@type': 'ReserveAction',
+      name: 'Agendar pelo WhatsApp',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: linkWhatsApp(),
+        actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'],
+      },
+      result: { '@type': 'Reservation', name: 'Agendamento de horário' },
+    },
+  },
+  {
+    '@type': 'Person',
+    '@id': id('ninha'),
+    name: site.profissional,
+    jobTitle: 'Cabeleireira',
+    image: foto,
+    worksFor: { '@id': id('salao') },
+    sameAs: [site.instagram],
+    knowsAbout: ['Lisos', 'Loiros', 'Progressiva', 'Botox capilar'],
+  },
+];
+
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

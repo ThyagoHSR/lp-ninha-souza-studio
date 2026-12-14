@@ -1,0 +1,59 @@
+---
+import { Picture } from 'astro:assets';
+import Icone from './Icone.astro';
+import { galeria } from '../data/conteudo';
+import { site } from '../data/site';
+---
+
+<section id="trabalhos" class="relative isolate overflow-hidden bg-creme py-24 sm:py-32" aria-labelledby="titulo-trabalhos">
+  <div aria-hidden="true" class="pointer-events-none absolute top-1/3 left-1/2 -z-10 size-[65rem] -translate-x-1/2 bg-[radial-gradient(closest-side,#f3e8e3,transparent)]"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="revelar flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <h2 id="titulo-trabalhos">
+          <span class="eyebrow text-rose-escuro">Trabalhos recentes</span>
+          <span class="mt-5 block font-display text-[clamp(2.2rem,5vw,3.75rem)] leading-[1.05] font-light tracking-[-0.015em] text-balance">
+          O resultado fala <em class="text-rose-escuro">por si</em>
+          </span>
+        </h2>
+        <p class="mt-6 text-lg leading-relaxed text-tinta-suave">Clientes reais, direto do studio em Dois Unidos.
+          <span class="block">Toque na foto para ver o vídeo no Instagram.</span></p>
+      </div>
+      <a href={site.instagram} target="_blank" rel="noopener" aria-describedby="nova-aba" class="btn-contorno-escuro w-fit" data-evento="instagram-galeria">
+        <Icone nome="instagram" class="size-5" />
+        Ver mais no Instagram
+      </a>
+    </div>
+
+    <ul class="mt-16 columns-2 gap-4 sm:gap-6 lg:columns-3">
+      {
+        galeria.map((f, i) => (
+          <li class="revelar mb-4 break-inside-avoid sm:mb-6" style={`--atraso:${(i % 3) * 100}ms`}>
+            <a href={f.post} target="_blank" rel="noopener" class="group block rounded-[1.6rem]" data-evento="instagram-galeria-foto">
+              <div class="rounded-[1.6rem] bg-white p-2 shadow-[0_24px_50px_-28px_rgb(110_68_74/0.55)] ring-1 ring-blush-2 transition-[translate,box-shadow] duration-500 ease-[var(--ease-seda)] group-hover:-translate-y-1.5 group-hover:shadow-[0_34px_60px_-26px_rgb(110_68_74/0.7)]">
+                <div class="relative overflow-hidden rounded-[1.15rem]">
+                  <Picture
+                    formats={['avif', 'webp']}
+                    src={f.src}
+                    alt={f.alt}
+                    loading="lazy"
+                    widths={[400, 720]}
+                    sizes="(min-width: 1024px) 380px, 50vw"
+                    class="w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-seda)] group-hover:scale-[1.04]"
+                  />
+                  <div class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-noir/85 to-transparent px-5 pt-14 pb-4 font-display text-lg text-creme italic">
+                    <Icone nome="brilho" class="size-3 text-rose-claro" />
+                    {f.legenda}
+                    <span class="sr-only">(abre o vídeo no Instagram em nova aba)</span>
+                    <Icone nome="seta-diagonal" class="ml-auto size-4 text-rose-claro opacity-0 transition-opacity group-hover:opacity-100" />
+                  </div>
+                </div>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

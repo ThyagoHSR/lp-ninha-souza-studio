@@ -1,0 +1,74 @@
+---
+import { Picture } from 'astro:assets';
+import Icone from './Icone.astro';
+import { antesDepois, servicos } from '../data/conteudo';
+import { linkWhatsApp } from '../data/site';
+
+const progressiva = servicos.find((s) => s.id === 'progressiva')!;
+---
+
+<section id="antes-e-depois" class="grao relative isolate overflow-hidden bg-noir py-24 text-creme sm:py-32" aria-labelledby="titulo-antes-depois">
+  <div aria-hidden="true" class="pointer-events-none absolute -top-40 right-[-10rem] -z-10 size-[36rem] rounded-full bg-rose/15 blur-[120px]"></div>
+
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="revelar max-w-3xl">
+      <h2 id="titulo-antes-depois">
+        <span class="eyebrow text-rose-claro">Antes e depois</span>
+        <span class="mt-5 block font-display text-[clamp(2.2rem,5vw,3.75rem)] leading-[1.05] font-light tracking-[-0.015em] text-balance">
+        Do frizz ao <em class="texto-brilho pr-1">brilho</em>
+        </span>
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-nevoa">
+        Clientes reais do studio, sem filtro. Cada cabelo reage de um jeito, por isso tudo começa com a avaliação do seu fio.
+      </p>
+    </div>
+
+    <ul class="mt-14 grid gap-10 md:grid-cols-2 md:gap-8">
+      {
+        antesDepois.map((c, i) => (
+          <li class="revelar" style={`--atraso:${i * 120}ms`}>
+            <figure>
+              <div class="grid grid-cols-2 gap-1.5 overflow-hidden rounded-[1.75rem] ring-1 ring-rose-claro/25">
+                {[
+                  { src: c.antes, alt: c.altAntes, rotulo: 'Antes', estilo: 'bg-noir/75 text-creme' },
+                  { src: c.depois, alt: c.altDepois, rotulo: 'Depois', estilo: 'bg-champanhe text-noir' },
+                ].map((f) => (
+                  <div class="relative aspect-[3/4.4] overflow-hidden">
+                    <Picture
+                      formats={['avif', 'webp']}
+                      src={f.src}
+                      alt={f.alt}
+                      loading="lazy"
+                      widths={[320, 640]}
+                      sizes="(min-width: 768px) 300px, 50vw"
+                      class="size-full object-cover object-[50%_30%]"
+                    />
+                    <span aria-hidden="true" class={`absolute top-3 left-3 rounded-full px-3 py-1 text-[0.7rem] font-semibold tracking-[0.18em] uppercase backdrop-blur ${f.estilo}`}>
+                      {f.rotulo}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <figcaption class="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <span class="font-display text-xl">{c.titulo}</span>
+                <a href={c.post} target="_blank" rel="noopener" aria-describedby="nova-aba" data-evento="instagram-antes-depois" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-claro transition-colors hover:text-champanhe">
+                  Ver o vídeo
+                  <span class="sr-only">de {c.titulo.toLowerCase()} no Instagram</span>
+                  <Icone nome="seta-diagonal" class="size-3.5" />
+                </a>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="revelar mt-14 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+      <a href={linkWhatsApp(progressiva.mensagem)} target="_blank" rel="noopener" aria-describedby="nova-aba" class="btn-rose" data-evento="whatsapp-antes-depois">
+        <Icone nome="whatsapp" class="size-5" />
+        Quero esse resultado
+      </a>
+      <p class="text-sm text-nevoa">Mande uma foto do seu cabelo e receba a indicação certa.</p>
+    </div>
+  </div>
+</section>

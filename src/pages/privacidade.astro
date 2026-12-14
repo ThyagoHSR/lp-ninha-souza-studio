@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { site, linkWhatsApp } from '../data/site';
+---
+
+<Layout
+  title={`Aviso de privacidade | ${site.nome}`}
+  description={`Como o site do ${site.nome} trata dados de visitantes: estatística anônima, sem cookies de rastreamento.`}
+  jsonLd={false}
+>
+  <Cabecalho solido />
+  <main id="conteudo" class="bg-creme pt-36 pb-24">
+    <article class="mx-auto max-w-2xl px-5 sm:px-8">
+      <p class="eyebrow text-rose-escuro">Transparência</p>
+      <h1 class="mt-5 font-display text-5xl font-light">Aviso de privacidade</h1>
+      <div class="mt-10 space-y-6 text-lg leading-relaxed text-tinta-suave [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-tinta">
+        <p>Este site é a página de apresentação do {site.nome}. Ele não tem cadastro, formulário nem área de login.</p>
+
+        <h2>Estatística de visitas</h2>
+        <p>
+          Usamos duas ferramentas da Vercel que não usam cookies, não identificam você e não rastreiam sua navegação em outros sites: o Web
+          Analytics, para saber quantas pessoas visitam o site, quais páginas são vistas e quantas vezes os botões de WhatsApp, Instagram e
+          mapas são tocados; e o Speed Insights, que mede a velocidade de carregamento (com dados técnicos como página, tipo de aparelho,
+          navegador e país). Os dados são agregados.
+        </p>
+
+        <h2>WhatsApp, Instagram e mapas</h2>
+        <p>
+          Ao tocar em um botão de WhatsApp, Instagram, Google Maps ou Waze, você sai deste site, e a conversa ou a visualização passa a seguir
+          os termos e a política de privacidade desses serviços.
+        </p>
+
+        <h2>Fotos de clientes</h2>
+        <p>As fotos de trabalhos mostram clientes reais do studio. Se você aparece em alguma foto e quer que ela seja retirada, é só pedir pelo WhatsApp.</p>
+
+        <h2>Contato</h2>
+        <p>
+          Para tirar dúvidas ou exercer seus direitos previstos na LGPD, fale com a gente pelo
+          <a href={linkWhatsApp('Olá! Tenho uma dúvida sobre privacidade no site.')} target="_blank" rel="noopener" aria-describedby="nova-aba" data-evento="whatsapp-privacidade" class="font-semibold text-rose-escuro underline underline-offset-4">WhatsApp {site.telefoneExibicao}</a>.
+        </p>
+        <p class="text-sm">Última atualização: dezembro de 2026.</p>
+      </div>
+      <a href="/" class="btn-escuro mt-12">Voltar para o início</a>
+    </article>
+  </main>
+  <Rodape />
+</Layout>

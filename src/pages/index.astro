@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Hero from '../components/Hero.astro';
+import Faixa from '../components/Faixa.astro';
+import Servicos from '../components/Servicos.astro';
+import Galeria from '../components/Galeria.astro';
+import AntesDepois from '../components/AntesDepois.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import Sobre from '../components/Sobre.astro';
+import Penteados from '../components/Penteados.astro';
+import Duvidas from '../components/Duvidas.astro';
+import Contato from '../components/Contato.astro';
+import Rodape from '../components/Rodape.astro';
+import WhatsAppFlutuante from '../components/WhatsAppFlutuante.astro';
+---
+
+<Layout
+  title="Ninha Souza Studio | Cabeleireira em Dois Unidos, Recife"
+  description="Salão especialista em lisos e loiros em Dois Unidos, Zona Norte do Recife: progressiva, botox capilar, luzes e cronograma capilar. Agende pelo WhatsApp."
+>
+  <Cabecalho />
+  <main id="conteudo">
+    <Hero />
+    <Faixa />
+    <Galeria />
+    <AntesDepois />
+    <Servicos />
+    <ComoFunciona />
+    <Sobre />
+    <Penteados />
+    <Duvidas />
+    <Contato />
+  </main>
+  <Rodape />
+  <WhatsAppFlutuante />
+</Layout>

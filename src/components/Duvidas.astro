@@ -1,0 +1,39 @@
+---
+import Icone from './Icone.astro';
+import { perguntas } from '../data/conteudo';
+import { linkWhatsApp } from '../data/site';
+---
+
+<section id="duvidas" class="bg-creme py-24 sm:py-32" aria-labelledby="titulo-duvidas">
+  <div class="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <div class="revelar lg:sticky lg:top-28 lg:self-start">
+      <h2 id="titulo-duvidas">
+        <span class="eyebrow text-rose-escuro">Dúvidas frequentes</span>
+        <span class="mt-5 block font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.05] font-light text-balance">
+        Perguntas que a gente <em class="text-rose-escuro">sempre ouve</em>
+        </span>
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-tinta-suave">Não achou a sua? Mande no WhatsApp que a Ninha responde.</p>
+      <a href={linkWhatsApp('Olá, Ninha! Vim pelo site e tenho uma dúvida.')} target="_blank" rel="noopener" aria-describedby="nova-aba" class="btn-escuro mt-8" data-evento="whatsapp-duvidas">
+        <Icone nome="whatsapp" class="size-5 text-rose-claro" />
+        Tirar minha dúvida
+      </a>
+    </div>
+
+    <div class="revelar divide-y divide-blush-2 border-y border-blush-2" style="--atraso:120ms">
+      {
+        perguntas.map((p) => (
+          <details class="group py-2" name="faq">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-xl text-tinta transition-colors hover:text-rose-escuro sm:text-[1.4rem] [&::-webkit-details-marker]:hidden">
+              {p.pergunta}
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-full border border-rose-escuro/30 text-rose-escuro transition-transform duration-500 group-open:rotate-45">
+                <Icone nome="mais" class="size-4" />
+              </span>
+            </summary>
+            <p class="max-w-2xl pr-12 pb-6 leading-relaxed text-tinta-suave">{p.resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

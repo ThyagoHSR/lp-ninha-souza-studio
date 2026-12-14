@@ -1,0 +1,91 @@
+---
+import Icone from './Icone.astro';
+import { site, linkWhatsApp, enderecoCompleto, linksRota } from '../data/site';
+const rota = linksRota();
+---
+
+<section id="contato" class="grao relative isolate overflow-hidden bg-noir py-24 text-creme sm:py-32" aria-labelledby="titulo-contato">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -bottom-[27rem] left-[calc(25%-9rem)] size-[62rem] bg-[radial-gradient(closest-side,rgb(179_128_135/0.15),transparent)]"></div>
+  </div>
+
+  <div class="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+    <div class="revelar">
+      <h2 id="titulo-contato">
+        <span class="eyebrow text-rose-claro">Agende seu horário</span>
+        <span class="mt-5 block font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1] font-light tracking-[-0.02em] text-balance">
+        Seu próximo cabelo começa com <em class="texto-brilho pr-1">uma mensagem</em>
+        </span>
+      </h2>
+      <p class="mt-7 max-w-lg text-lg leading-relaxed text-nevoa">
+        Chame no WhatsApp, conte o que você deseja e garanta o seu horário no studio.
+      </p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a href={linkWhatsApp()} target="_blank" rel="noopener" aria-describedby="nova-aba" class="btn-rose text-base" data-evento="whatsapp-contato">
+          <Icone nome="whatsapp" class="size-5" />
+          <span class="sr-only">WhatsApp: </span>
+          {site.telefoneExibicao}
+        </a>
+        <a href={site.instagram} target="_blank" rel="noopener" aria-describedby="nova-aba" class="btn-contorno-claro" data-evento="instagram-contato">
+          <Icone nome="instagram" class="size-5" />
+          {site.instagramUsuario}
+        </a>
+      </div>
+    </div>
+
+    <address class="revelar not-italic" style="--atraso:120ms">
+      <div class="rounded-[2rem] border border-rose-claro/15 bg-noir-2/80 p-8 sm:p-10">
+        <p class="font-script text-4xl text-rose-claro">{site.nome}</p>
+        <ul class="mt-8 space-y-6">
+          <li class="flex gap-4">
+            <Icone nome="pin" class="mt-0.5 size-5 shrink-0 text-rose-claro" />
+            <div>
+              <p class="text-sm font-semibold tracking-wide text-creme">Endereço</p>
+              <p class="mt-1 text-nevoa">{enderecoCompleto()}</p>
+              <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                <a href={rota.googleMaps} target="_blank" rel="noopener" aria-describedby="nova-aba" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-claro hover:text-champanhe" data-evento="maps-contato">
+                  Google Maps
+                  <Icone nome="seta-diagonal" class="size-3.5" />
+                </a>
+                <a href={rota.waze} target="_blank" rel="noopener" aria-describedby="nova-aba" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-claro hover:text-champanhe" data-evento="waze-contato">
+                  Waze
+                  <Icone nome="seta-diagonal" class="size-3.5" />
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <Icone nome="relogio" class="mt-0.5 size-5 shrink-0 text-rose-claro" />
+            <div>
+              <p class="text-sm font-semibold tracking-wide text-creme">Horário</p>
+              {
+                site.horarios.length ? (
+                  <ul class="mt-1 text-nevoa">
+                    {site.horarios.map((h) => (
+                      <li>
+                        {h.rotulo}: {h.abre.replace(':00', 'h')} às {h.fecha.replace(':00', 'h')}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="mt-1 text-nevoa">{site.horarioObservacao}. Consulte os horários disponíveis pelo WhatsApp.</p>
+                )
+              }
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <Icone nome="whatsapp" class="mt-0.5 size-5 shrink-0 text-rose-claro" />
+            <div>
+              <p class="text-sm font-semibold tracking-wide text-creme">WhatsApp</p>
+              <a href={linkWhatsApp()} target="_blank" rel="noopener" aria-describedby="nova-aba" class="mt-1 block text-nevoa hover:text-creme" data-evento="whatsapp-contato-numero">{site.telefoneExibicao}</a>
+              <a href={`tel:${site.telefoneE164}`} class="mt-1 inline-block text-sm font-semibold text-rose-claro hover:text-champanhe" data-evento="ligar-contato">Prefere ligar? Ligue para a Ninha</a>
+            </div>
+          </li>
+        </ul>
+        <p class="mt-8 border-t border-rose-claro/10 pt-6 text-sm text-nevoa">
+          Pertinho de quem mora em {site.bairrosAtendidos.slice(1, -1).join(', ')} e {site.bairrosAtendidos.at(-1)}.
+        </p>
+      </div>
+    </address>
+  </div>
+</section>

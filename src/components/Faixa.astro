@@ -1,0 +1,59 @@
+---
+/** Faixa rolante com os serviços (decorativa; o conteúdo real está na seção Serviços). */
+const itens = ['Progressiva', 'Escova Bandida', 'Luzes', 'Loiros', 'Botox capilar', 'Cronograma capilar', 'Coloração', 'Penteados'];
+---
+
+<div class="relative overflow-hidden border-y border-rose/25 bg-noir-2 py-5 text-rose-claro">
+  <div class="faixa flex w-max gap-10 whitespace-nowrap" aria-hidden="true">
+    {
+      [0, 1].map(() => (
+        <ul class="flex shrink-0 items-center gap-10">
+          {itens.map((i) => (
+            <li class="flex items-center gap-10 font-display text-2xl italic font-light">
+              {i}
+              <span class="text-base not-italic text-rose">✦</span>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+  <button
+    type="button"
+    id="faixa-pausa"
+    aria-pressed="false"
+    class="group absolute top-1/2 right-3 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-rose-claro/25 bg-noir-2/95 text-rose-claro transition-colors hover:bg-noir-3 motion-reduce:hidden sm:right-5"
+  >
+    <span class="sr-only">Pausar animação</span>
+    <svg viewBox="0 0 24 24" class="size-3.5 group-aria-pressed:hidden" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
+    <svg viewBox="0 0 24 24" class="hidden size-3.5 group-aria-pressed:block" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+  </button>
+</div>
+
+<script>
+  // WCAG 2.2.2: movimento automático com mais de 5 s precisa poder ser pausado
+  const botao = document.getElementById('faixa-pausa');
+  botao?.addEventListener('click', () => {
+    const pausado = document.documentElement.classList.toggle('pausado');
+    botao.setAttribute('aria-pressed', String(pausado));
+  });
+</script>
+
+<style>
+  .faixa {
+    animation: rolar 40s linear infinite;
+  }
+  :global(html.pausado) .faixa {
+    animation-play-state: paused;
+  }
+  @keyframes rolar {
+    to {
+      transform: translateX(calc(-50% - 1.25rem));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faixa {
+      animation: none;
+    }
+  }
+</style>

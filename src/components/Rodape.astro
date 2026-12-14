@@ -1,0 +1,30 @@
+---
+import Icone from './Icone.astro';
+import { site, linkWhatsApp } from '../data/site';
+const ano = new Date().getFullYear();
+---
+
+<footer class="border-t border-rose-claro/10 bg-noir pt-14 pb-28 text-nevoa sm:pb-14">
+  <div class="mx-auto flex max-w-7xl flex-col gap-10 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
+    <div class="flex items-baseline gap-2 text-creme">
+      <span class="font-script text-4xl leading-none text-rose-claro" aria-hidden="true">ns</span>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-lg tracking-[0.18em] uppercase">Ninha Souza</span>
+        <span class="mt-1 text-[0.6rem] font-semibold tracking-[0.5em] uppercase">Studio</span>
+      </span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href={linkWhatsApp()} target="_blank" rel="noopener" aria-describedby="nova-aba" data-evento="whatsapp-rodape" class="flex size-11 items-center justify-center rounded-full border border-rose-claro/20 text-rose-claro transition-colors hover:bg-rose-claro hover:text-noir">
+        <Icone nome="whatsapp" class="size-5" titulo="WhatsApp" />
+      </a>
+      <a href={site.instagram} target="_blank" rel="noopener" aria-describedby="nova-aba" data-evento="instagram-rodape" class="flex size-11 items-center justify-center rounded-full border border-rose-claro/20 text-rose-claro transition-colors hover:bg-rose-claro hover:text-noir">
+        <Icone nome="instagram" class="size-5" titulo="Instagram" />
+      </a>
+    </div>
+  </div>
+  <div class="mx-auto mt-10 max-w-7xl px-5 text-xs text-nevoa/70 sm:px-8">
+    © {ano} {site.nome}. Todos os direitos reservados. ·
+    <a href="/privacidade/" class="underline underline-offset-4 hover:text-creme">Aviso de privacidade</a>
+  </div>
+</footer>
