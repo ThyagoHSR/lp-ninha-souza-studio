@@ -70,6 +70,7 @@ Domínio: **www.ninhasouza.com.br** (principal). `ninhasouza.com.br` redireciona
 - Registros que ligam o site à Vercel (os valores certos aparecem em Vercel → Settings → Domains):
   - **A** `ninhasouza.com.br` → `216.198.79.1`
   - **CNAME** `www` → `4329e72609d91afa.vercel-dns-017.com` (único deste projeto)
+  - **TXT** `ninhasouza.com.br` → `google-site-verification=…`: verificação do Google Search Console. **Não apague**, senão a propriedade perde a verificação.
 - `SITE_URL=https://www.ninhasouza.com.br` (Production e Preview). Se trocar, faça redeploy.
 - Para mudar de hospedagem (ex.: Netlify), basta trocar esses dois registros na Zona de DNS da HostGator, sem mexer nos nameservers.
 
