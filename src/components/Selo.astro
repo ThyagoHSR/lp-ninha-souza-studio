@@ -36,13 +36,13 @@ const texto = 'NINHA SOUZA · STUDIO · RECIFE · ';
 </div>
 
 <style>
-  /* Gira só com o mouse em cima (sem movimento automático contínuo) */
+  /* Gira sempre, devagar. Para quando a visitante pede menos movimento (sistema)
+     ou toca no botão de pausa da faixa (WCAG 2.2.2). */
   .selo-anel {
     animation: girar 28s linear infinite;
-    animation-play-state: paused;
   }
-  .selo:hover .selo-anel {
-    animation-play-state: running;
+  :global(html.pausado) .selo-anel {
+    animation-play-state: paused;
   }
   @keyframes girar {
     to {
