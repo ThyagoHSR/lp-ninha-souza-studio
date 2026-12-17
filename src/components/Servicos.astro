@@ -40,36 +40,61 @@ const destaques = [
       </p>
     </div>
 
-    <!-- Destaques: cards em pé, no formato das fotos, para o cabelo aparecer inteiro -->
-    <div class="mt-16 grid gap-5 md:grid-cols-3 lg:gap-6">
-      {
-        destaques.map((d, i) => (
-          <a
-            href={d.ancora}
-            class="revelar group relative isolate flex aspect-[4/5] items-end overflow-hidden rounded-[2rem] bg-noir p-7 text-creme md:aspect-[3/4.4] lg:p-9"
-            style={`--atraso:${i * 120}ms`}
-          >
-            <Picture formats={['avif', 'webp']}
-              src={d.foto}
-              alt=""
-              widths={[400, 720]}
-              sizes="(min-width: 768px) 33vw, 100vw"
-              class="absolute inset-0 -z-10 size-full object-cover object-[50%_15%] opacity-90 transition-transform duration-[1.4s] ease-[var(--ease-seda)] group-hover:scale-105"
-            />
-            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-noir/95 via-noir/25 via-45% to-transparent" />
-            <div>
-              <h3 class="font-display text-[2.6rem] leading-none font-light italic lg:text-5xl">
-                <span class="texto-brilho pr-2">{d.titulo}</span>
-              </h3>
-              <p class="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-creme/85">{d.texto}</p>
-              <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-rose-claro">
-                Conhecer
-                <Icone nome="seta" class="size-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </div>
-          </a>
-        ))
-      }
+    <!-- Destaques: cards em pé, no formato das fotos, para o cabelo aparecer inteiro.
+         No celular viram um carrossel de deslizar (scroll-snap); do tablet para cima, 3 colunas. -->
+    <div class="revelar mt-16">
+      <ul
+        id="destaques-servicos"
+        aria-label="Destaques de serviços"
+        class="relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6 [&::-webkit-scrollbar]:hidden"
+      >
+        {
+          destaques.map((d) => (
+            <li class="w-[84%] shrink-0 snap-start sm:w-[58%] md:w-auto">
+              <a
+                href={d.ancora}
+                class="group relative isolate flex aspect-[3/4.4] items-end overflow-hidden rounded-[2rem] bg-noir p-7 text-creme lg:p-9"
+              >
+                <Picture formats={['avif', 'webp']}
+                  src={d.foto}
+                  alt=""
+                  widths={[400, 720]}
+                  sizes="(min-width: 768px) 33vw, (min-width: 640px) 58vw, 84vw"
+                  class="absolute inset-0 -z-10 size-full object-cover object-[50%_15%] opacity-90 transition-transform duration-[1.4s] ease-[var(--ease-seda)] group-hover:scale-105"
+                />
+                <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-noir/95 via-noir/25 via-45% to-transparent" />
+                <div>
+                  <h3 class="font-display text-[2.6rem] leading-none font-light italic lg:text-5xl">
+                    <span class="texto-brilho pr-2">{d.titulo}</span>
+                  </h3>
+                  <p class="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-creme/85">{d.texto}</p>
+                  <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-rose-claro">
+                    Conhecer
+                    <Icone nome="seta" class="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- Indicadores do carrossel (só no celular) -->
+      <div class="mt-5 flex justify-center gap-1 md:hidden" role="group" aria-label="Escolher destaque">
+        {
+          destaques.map((d, i) => (
+            <button
+              type="button"
+              class="destaque-ponto group flex size-8 items-center justify-center"
+              data-indice={i}
+              aria-label={`Mostrar ${d.titulo}`}
+              aria-current={i === 0 ? 'true' : 'false'}
+            >
+              <span class="block h-2 w-2 rounded-full bg-rose/35 transition-all duration-300 group-aria-[current=true]:w-6 group-aria-[current=true]:bg-rose-escuro" />
+            </button>
+          ))
+        }
+      </div>
     </div>
 
     <!-- Lista completa -->
@@ -102,3 +127,49 @@ const destaques = [
     </ul>
   </div>
 </section>
+
+<script>
+  // Carrossel dos destaques no celular: os pontos mostram qual card está à vista e levam até ele
+  const lista = document.getElementById('destaques-servicos');
+  const pontos = document.querySelectorAll<HTMLButtonElement>('.destaque-ponto');
+
+  if (lista && pontos.length) {
+    const cards = [...lista.children] as HTMLElement[];
+    const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const recuo = () => parseFloat(getComputedStyle(lista).scrollPaddingLeft) || 0;
+    let quadro = 0;
+
+    const marcar = () => {
+      quadro = 0;
+      let ativo = cards.length - 1;
+      // no fim da rolagem o último card nem sempre encosta na esquerda: ele é o ativo
+      if (lista.scrollLeft + lista.clientWidth < lista.scrollWidth - 2) {
+        const inicio = lista.scrollLeft + recuo();
+        let menor = Infinity;
+        cards.forEach((card, i) => {
+          const distancia = Math.abs(card.offsetLeft - inicio);
+          if (distancia < menor) {
+            menor = distancia;
+            ativo = i;
+          }
+        });
+      }
+      pontos.forEach((ponto, i) => ponto.setAttribute('aria-current', String(i === ativo)));
+    };
+
+    lista.addEventListener(
+      'scroll',
+      () => {
+        if (!quadro) quadro = requestAnimationFrame(marcar);
+      },
+      { passive: true },
+    );
+
+    pontos.forEach((ponto) =>
+      ponto.addEventListener('click', () => {
+        const card = cards[Number(ponto.dataset.indice)];
+        lista.scrollTo({ left: card.offsetLeft - recuo(), behavior: reduzido.matches ? 'auto' : 'smooth' });
+      }),
+    );
+  }
+</script>

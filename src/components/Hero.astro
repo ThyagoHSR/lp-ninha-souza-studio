@@ -4,6 +4,7 @@ import Icone from './Icone.astro';
 import Selo from './Selo.astro';
 import { site, linkWhatsApp } from '../data/site';
 import { fotos } from '../data/conteudo';
+import perfil from '../assets/fotos/ninha-perfil.jpg';
 
 const infos = [
   { icone: 'pin' as const, rotulo: 'Onde', valor: `${site.endereco.bairro}, ${site.endereco.cidade} - ${site.endereco.uf}` },
@@ -80,15 +81,18 @@ const infos = [
         />
       </div>
 
-      <!-- foto iluminado, círculo -->
-      <div class="absolute top-[14%] right-0 size-[30%] overflow-hidden rounded-full border-4 border-noir shadow-2xl ring-1 ring-rose-claro/40">
-        <Picture formats={['avif', 'webp']}
-          src={fotos.loiroIluminado}
-          alt="Morena iluminada com ondas modeladas"
-          widths={[240, 480]}
-          sizes="(min-width: 1024px) 165px, 30vw"
-          class="size-full object-cover object-[50%_35%]"
-        />
+      <!-- a Ninha, círculo com o nome (a foto atual tem só 150 px: trocar pela original quando chegar) -->
+      <div class="absolute top-[14%] right-0 size-[30%]">
+        <div class="size-full overflow-hidden rounded-full border-4 border-noir shadow-2xl ring-1 ring-rose-claro/40">
+          <Picture formats={['avif', 'webp']}
+            src={perfil}
+            alt="Ninha Souza, cabeleireira e dona do studio"
+            class="size-full object-cover object-[50%_40%]"
+          />
+        </div>
+        <span aria-hidden="true" class="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-noir px-3.5 pt-0.5 pb-1 font-script text-xl leading-none whitespace-nowrap text-rose-claro shadow-lg ring-1 ring-rose-claro/40 sm:text-2xl">
+          Ninha
+        </span>
       </div>
 
       <!-- selo giratório (eco do logo) -->
