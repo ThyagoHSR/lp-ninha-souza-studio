@@ -64,25 +64,14 @@ Depois de mudar uma variável, faça **Redeploy**.
 
 ## Domínio .com.br
 
-Recomendação: comprar logo no [registro.br](https://registro.br), para não precisar migrar depois.
+Domínio: **www.ninhasouza.com.br** (principal). `ninhasouza.com.br` redireciona (308) para o `www`, e o `ninha-souza-studio.vercel.app` também (redirect no `vercel.json`).
 
-1. Vercel → **Settings → Domains**: adicione `dominio.com.br` e `www.dominio.com.br`. Use o **www como principal** e o apex redirecionando para ele.
-2. No registro.br (modo avançado → editar zona DNS), crie os registros que o painel da Vercel mostrar: **A** no apex e **CNAME** no `www` (o valor do CNAME é único do projeto).
-3. Defina `SITE_URL=https://www.dominio.com.br` e faça redeploy.
-4. Redirecione o `*.vercel.app` para o domínio novo, adicionando ao `vercel.json`:
-
-```json
-"redirects": [
-  {
-    "source": "/:path((?!google[0-9a-f]+\\.html$).*)",
-    "has": [{ "type": "host", "value": "SEU-PROJETO\\.vercel\\.app" }],
-    "destination": "https://www.dominio.com.br/:path",
-    "permanent": true
-  }
-]
-```
-
-5. Teste de uma conexão Claro/Starlink: há relatos de lentidão com o IP novo da Vercel no Brasil; o CNAME do `www` evita isso.
+- Registro na HostGator (renova todo ano). O DNS fica na HostGator: Portal do Cliente → Domínios → Configurar domínio → "Sem hospedagem (apenas Zona de DNS)" → Editar Zona Avançada de DNS.
+- Registros que ligam o site à Vercel (os valores certos aparecem em Vercel → Settings → Domains):
+  - **A** `ninhasouza.com.br` → `216.198.79.1`
+  - **CNAME** `www` → `4329e72609d91afa.vercel-dns-017.com` (único deste projeto)
+- `SITE_URL=https://www.ninhasouza.com.br` (Production e Preview). Se trocar, faça redeploy.
+- Para mudar de hospedagem (ex.: Netlify), basta trocar esses dois registros na Zona de DNS da HostGator, sem mexer nos nameservers.
 
 ## Google (o que mais pesa no SEO local)
 

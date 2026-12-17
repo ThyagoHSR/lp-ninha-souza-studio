@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path((?!google[0-9a-f]+\\.html$).*)",
+      "has": [{ "type": "host", "value": "ninha-souza-studio\\.vercel\\.app" }],
+      "destination": "https://www.ninhasouza.com.br/:path",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",
