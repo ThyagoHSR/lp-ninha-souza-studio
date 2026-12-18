@@ -15,6 +15,11 @@ import morenaRepicada from '../assets/fotos/morena-iluminada-repicada.jpg';
 import loiroDourado from '../assets/fotos/loiro-dourado.jpg';
 import antesCastanho from '../assets/fotos/antes-castanho.jpg';
 import antesPreto from '../assets/fotos/antes-preto.jpg';
+// Fotos originais enviadas pela Ninha (com autorização das clientes)
+import loiroOndasFrente from '../assets/fotos/loiro-ondas-frente.jpg';
+import penteadoInfantilCachos from '../assets/fotos/penteado-infantil-cachos.jpg';
+import penteadoInfantilTiara from '../assets/fotos/penteado-infantil-tiara.jpg';
+import penteadoInfantilSorriso from '../assets/fotos/penteado-infantil-sorriso.jpg';
 
 // Quadros em 720 px tirados dos reels do Instagram (provisórios: trocar pelos originais em alta da Ninha)
 export const fotos = {
@@ -27,6 +32,10 @@ export const fotos = {
   penteadoDetalhe,
   antesCastanho,
   antesPreto,
+  loiroOndasFrente,
+  penteadoInfantilCachos,
+  penteadoInfantilTiara,
+  penteadoInfantilSorriso,
 };
 
 export interface Servico {
@@ -130,16 +139,16 @@ export const galeria: FotoGaleria[] = [
     legenda: 'Morena iluminada',
   },
   {
+    src: loiroOndasFrente,
+    post: site.instagram,
+    alt: 'Loiro iluminado com mechas claras e ondas largas, visto de frente no studio',
+    legenda: 'Loiro com ondas',
+  },
+  {
     src: penteadoTranca,
     post: 'https://www.instagram.com/ninha_cabelereira/reel/Dfw0QOzOXtZ/',
     alt: 'Penteado semipreso com trança lateral, cachos modelados e acessório prateado em cabelo preto',
     legenda: 'Penteado com trança',
-  },
-  {
-    src: lisoPretoLongo,
-    post: 'https://www.instagram.com/ninha_cabelereira/reel/Dgco-A5xoME/',
-    alt: 'Cabelo preto bem longo, liso e alinhado depois do alisamento',
-    legenda: 'Liso longo',
   },
   {
     src: morenaRepicada,
@@ -148,22 +157,22 @@ export const galeria: FotoGaleria[] = [
     legenda: 'Repicado com luzes',
   },
   {
-    src: loiroPlatinado,
-    post: 'https://www.instagram.com/ninha_cabelereira/reel/DgPiAOUxbec/',
-    alt: 'Cabelo loiro platinado, liso e alinhado, visto de costas',
-    legenda: 'Loiro platinado',
-  },
-  {
-    src: penteadoDetalhe,
-    post: 'https://www.instagram.com/ninha_cabelereira/reel/Dfw0QOzOXtZ/',
-    alt: 'Detalhe de trança lateral com acessório de pérolas e folhas prateadas em cabelo preto',
-    legenda: 'Trança com acessório',
+    src: penteadoInfantilCachos,
+    post: site.instagram,
+    alt: 'Penteado infantil com cachos modelados e tiara de strass, visto de lado',
+    legenda: 'Cachos com tiara',
   },
   {
     src: loiroDourado,
     post: 'https://www.instagram.com/ninha_cabelereira/reel/Dg4ecvSpyzD/',
     alt: 'Cabelo loiro dourado, longo e liso, visto de costas no studio',
     legenda: 'Loiro dourado',
+  },
+  {
+    src: penteadoInfantilSorriso,
+    post: site.instagram,
+    alt: 'Menina sorrindo com cachos modelados e tiara prateada, penteado para festa',
+    legenda: 'Cachinhos de festa',
   },
 ];
 
